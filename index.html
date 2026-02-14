@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffd6e7,#ff7aa2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+}
+
+/* MAIN CONTAINER */
+.container{
+    max-width:600px;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+/* BOUNCING BEAR */
+.bear{
+    font-size:60px;
+    animation:bounce 1.5s infinite ease-in-out;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-18px);}
+}
+
+/* TEXT */
+h1{
+    font-family:'Dancing Script',cursive;
+    font-size:2.5rem;
+    margin:15px 0;
+}
+
+.subtitle{
+    font-style:italic;
+    margin-bottom:25px;
+}
+
+.closing{
+    margin-top:20px;
+    font-size:0.95rem;
+    opacity:.9;
+}
+
+/* BUTTONS */
+.buttons{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    transition:.3s;
+}
+
+/* YES BUTTON */
+#yesBtn{
+    padding:14px 38px;
+    border-radius:40px;
+    font-size:20px;
+    color:#fff;
+    background:linear-gradient(45deg,#ff2d55,#ff6b81);
+    box-shadow:0 0 15px rgba(255,50,90,.6);
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px rgba(255,50,90,.9);
+}
+
+/* NO BUTTON */
+#noBtn{
+    padding:10px 22px;
+    border-radius:30px;
+    background:#fff;
+    color:#ff2d55;
+    border:2px solid #ff2d55;
+    position:relative;
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:fixed;
+    bottom:-40px;
+    animation:floatUp linear infinite;
+    opacity:0;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* CELEBRATION SCREEN */
+.celebration{
+    position:fixed;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff8fb1,#ff3d6e);
+    z-index:10;
+}
+
+.yay{
+    font-size:60px;
+    font-family:'Dancing Script',cursive;
+    animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+.spin{
+    font-size:60px;
+    margin:15px;
+    animation:spin 3s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0);}
+    to{transform:rotate(360deg);}
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:14px;
+    top:-20px;
+    opacity:.9;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <div class="bear">🐻</div>
+
+    <h1>Will You Be My Forever Valentine, Nav ❤️ ?</h1>
+
+    <div class="subtitle">
+        Your love is my peace, your smile is my happiness, and your presence is my greatest blessing.
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div class="closing">
+        Every love story is beautiful, but ours is my favourite
+    </div>
+</div>
+
+<!-- Celebration -->
+<div class="celebration" id="celebration">
+    <div class="yay"> Yayy!!, Achievement unlocked: Forever together ❤️</div>
+    <div class="spin">💖</div>
+    <p>Thank you for choosing me — I promise to choose you every day.</p>
+</div>
+
+<script>
+/* FLOATING HEARTS */
+const heartContainer = [];
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.textContent="❤️";
+
+    const size=Math.random()*24+16;
+    heart.style.fontSize=size+"px";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*6+6)+"s";
+
+    document.body.appendChild(heart);
+    heartContainer.push(heart);
+
+    setTimeout(()=>heart.remove(),12000);
+}
+
+for(let i=0;i<15;i++){
+    setInterval(createHeart,800);
+}
+
+/* RUNAWAY NO BUTTON */
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+const messages=[
+"Nope, not an option!",
+"Try again!",
+"You sure about that?",
+"Not happening!",
+"Think again!"
+];
+
+let msgIndex=0;
+
+function moveNo(){
+    const yesRect=yesBtn.getBoundingClientRect();
+
+    let x,y;
+    do{
+        x=Math.random()*(window.innerWidth-120);
+        y=Math.random()*(window.innerHeight-60);
+    }
+    while(
+        x>yesRect.left-120 &&
+        x<yesRect.right &&
+        y>yesRect.top-60 &&
+        y<yesRect.bottom
+    );
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    noBtn.textContent=messages[msgIndex];
+    msgIndex=(msgIndex+1)%messages.length;
+}
+
+noBtn.addEventListener("click",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+/* YES CLICK CELEBRATION */
+document.getElementById("yesBtn").onclick=()=>{
+    document.getElementById("main").style.display="none";
+    document.getElementById("celebration").style.display="flex";
+
+    // stop hearts
+    document.querySelectorAll(".heart").forEach(h=>h.remove());
+
+    // CONFETTI
+    for(let i=0;i<120;i++){
+        const conf=document.createElement("div");
+        conf.className="confetti";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.background=
+            `hsl(${Math.random()*360},80%,60%)`;
+        conf.style.animationDuration=
+            (Math.random()*3+3)+"s";
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>conf.remove(),6000);
+    }
+};
+</script>
+
+</body>
+</html>
